@@ -6,7 +6,7 @@
   <meta name="description" content="Track income, expenses, and your remaining balance.">
   <title>Personal Expense Tracker</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -26,17 +26,17 @@
     <section class="summary-grid" aria-label="Your totals">
       <article class="summary-card balance-card">
         <p>Remaining balance</p>
-        <strong id="balance">$0.00</strong>
+        <strong id="balance">₹0.00</strong>
         <span>Income minus expenses</span>
       </article>
       <article class="summary-card">
         <p>Total income</p>
-        <strong id="income-total">$0.00</strong>
+        <strong id="income-total">₹0.00</strong>
         <span class="summary-accent income-accent">Money in</span>
       </article>
       <article class="summary-card">
         <p>Total expenses</p>
-        <strong id="expense-total">$0.00</strong>
+        <strong id="expense-total">₹0.00</strong>
         <span class="summary-accent expense-accent">Money out</span>
       </article>
     </section>
@@ -57,7 +57,7 @@
           <label for="category">Category</label>
           <input id="category" name="category" type="text" maxlength="40" placeholder="e.g. Groceries or Salary" required>
 
-          <label for="amount">Amount</label>
+          <label for="amount">Amount (INR)</label>
           <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
 
           <label for="date">Date</label>
