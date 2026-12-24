@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Mathan Rahul, a fresher graduate and aspiring web developer">
   <title>Mathan Rahul | Portfolio</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -22,24 +23,28 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+        <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+        <svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" /></svg>
+      </button>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
       <div class="container hero-layout">
-        <div class="hero-content">
+        <div class="hero-content" data-reveal>
           <p class="eyebrow">Fresher Graduate & Web Enthusiast</p>
           <p class="work-badge"><span aria-hidden="true"></span>Open to Work</p>
           <h1>Mathan Rahul</h1>
-          <p class="hero-role">Engineering Graduate | Computer Applications &amp; Web Skills</p>
+          <p class="hero-role" aria-label="Engineering Graduate | Computer Applications & Web Skills"><span id="typing-text" data-text="Engineering Graduate | Computer Applications &amp; Web Skills">Engineering Graduate | Computer Applications &amp; Web Skills</span><span class="typing-caret" aria-hidden="true"></span></p>
           <p class="hero-text">A motivated graduate eager to begin a career in web development. I enjoy learning new tools and creating clean, accessible digital experiences.</p>
           <div class="hero-actions">
             <a class="button" href="#projects">View Projects</a>
             <a class="button button-secondary" href="#contact">Contact Me</a>
           </div>
         </div>
-        <figure class="hero-photo">
+        <figure class="hero-photo" data-reveal>
           <img src="assets/profile-home.jpeg" alt="Mathan Rahul in a black suit" fetchpriority="high">
         </figure>
       </div>
@@ -49,7 +54,7 @@
       <div class="container">
         <p class="section-label">About Me</p>
         <h2>A fresh perspective, ready to grow</h2>
-        <div class="about-grid">
+        <div class="about-grid" data-reveal>
           <figure class="about-photo">
             <img src="assets/profile-home.jpeg" alt="Mathan Rahul in a black suit" loading="lazy">
           </figure>
@@ -63,37 +68,37 @@
         <p class="section-label">My toolkit</p>
         <h2>Technical Skills</h2>
         <div class="skill-grid">
-          <article class="skill-card skill-python">
+          <article class="skill-card skill-python" data-reveal>
             <span class="skill-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="34" rx="6" /><path d="m16 20-5 4 5 4m8-8-5 8m11-8v8m5-8v8" /></svg>
             </span>
             <span class="skill-name">Python</span>
           </article>
-          <article class="skill-card skill-excel">
+          <article class="skill-card skill-excel" data-reveal>
             <span class="skill-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="36" rx="4" /><path d="M9 17h30M9 29h30M19 17v25m10-25v25" /></svg>
             </span>
             <span class="skill-name">Microsoft Excel</span>
           </article>
-          <article class="skill-card skill-word">
+          <article class="skill-card skill-word" data-reveal>
             <span class="skill-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><path d="M13 5h15l9 9v29H13z" /><path d="M28 5v10h9M18 24l3 12 4-9 4 9 3-12" /></svg>
             </span>
             <span class="skill-name">Microsoft Word</span>
           </article>
-          <article class="skill-card skill-html">
+          <article class="skill-card skill-html" data-reveal>
             <span class="skill-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><path d="m18 14-10 10 10 10M30 14l10 10-10 10M27 10l-6 28" /></svg>
             </span>
             <span class="skill-name">HTML</span>
           </article>
-          <article class="skill-card skill-css">
+          <article class="skill-card skill-css" data-reveal>
             <span class="skill-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><path d="m10 7 3 34 11 4 11-4 3-34z" /><path d="M17 16h15l-1 7H18l1 7h12l-1 7-6 2-6-2" /></svg>
             </span>
             <span class="skill-name">CSS</span>
           </article>
-          <article class="skill-card skill-javascript">
+          <article class="skill-card skill-javascript" data-reveal>
             <span class="skill-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="5" /><path d="M25 17v15c0 3-2 5-5 5-2 0-4-1-5-3m21-13c-1-2-3-3-5-3-3 0-5 2-5 4s1 3 5 4 5 2 5 5-2 5-6 5c-3 0-5-1-7-3" /></svg>
             </span>
@@ -108,7 +113,7 @@
         <p class="section-label">My background</p>
         <h2>Education</h2>
         <ol class="education-timeline" aria-label="Education history">
-          <li class="education-item">
+          <li class="education-item" data-reveal>
             <figure class="education-campus">
               <img src="assets/einstein-college-campus.jpeg" alt="Entrance and campus of Einstein College of Engineering" loading="lazy" decoding="async">
               <figcaption>Photo: <a href="https://collegedunia.com/college/13436-einstein-college-of-engineering-tirunelveli/gallery" target="_blank" rel="noopener noreferrer">Einstein College of Engineering gallery on Collegedunia</a></figcaption>
@@ -124,7 +129,7 @@
               <p class="education-details">2022–2026 <span aria-hidden="true">·</span> CGPA: 8.0</p>
             </article>
           </li>
-          <li class="education-item">
+          <li class="education-item" data-reveal>
             <figure class="education-campus">
               <img src="assets/raja-school-campus.jpeg" alt="Campus building of Raja Matric HR Sec School" loading="lazy" decoding="async">
               <figcaption>Photo: <a href="https://www.rajaschools.org/gallery/" target="_blank" rel="noopener noreferrer">Raja Matric HR Sec School gallery</a></figcaption>
@@ -152,7 +157,7 @@
         <p class="section-label">My work</p>
         <h2>Featured projects</h2>
         <div class="project-grid">
-          <article class="project-card featured-project">
+          <article class="project-card featured-project" data-project-card="driver" data-project-id="driver" data-reveal>
             <figure class="project-image">
               <svg viewBox="0 0 480 280" role="img" aria-labelledby="drowsiness-title drowsiness-description">
                 <title id="drowsiness-title">Driver drowsiness detection concept illustration</title>
@@ -200,23 +205,14 @@
               <span class="project-label">Final Year Project</span>
               <h3>AI-Based Driver Drowsiness Detection System</h3>
               <p>An AI-based system designed to detect driver drowsiness by monitoring signs of sleepiness and alerting the driver to help improve road safety.</p>
-              <button class="button button-secondary project-details-toggle" type="button" aria-expanded="false" aria-controls="driver-project-details">Project Details</button>
-              <div class="project-expanded" id="driver-project-details" hidden>
-                <h4>Objective</h4>
-                <p>Detect signs of driver sleepiness and alert the driver to help improve road safety.</p>
-                <h4>Conceptual workflow</h4>
-                <ol>
-                  <li>Monitor the driver for signs of sleepiness.</li>
-                  <li>Detect possible drowsiness.</li>
-                  <li>Alert the driver.</li>
-                </ol>
-              </div>
+              <button class="button button-secondary project-open-button" type="button" aria-haspopup="dialog" aria-controls="project-dialog" data-project-open="driver">Project Details</button>
             </div>
           </article>
-          <article class="project-card expense-project">
+          <article class="project-card expense-project" data-project-card="expense" data-project-id="expense" data-reveal>
             <span class="project-label">Personal Project</span>
             <h3>Personal Expense Tracker</h3>
             <p>A simple income and expense tracker with dated transactions, automatic balance calculations, and saved history.</p>
+            <button class="button button-secondary project-open-button" type="button" aria-haspopup="dialog" aria-controls="project-dialog" data-project-open="expense">Project Details</button>
             <a class="button project-button" href="expense-tracker/index.html">View Project</a>
           </article>
         </div>
@@ -224,7 +220,7 @@
     </section>
 
     <section class="section contact" id="contact">
-      <div class="container contact-content">
+      <div class="container contact-content" data-reveal>
         <p class="section-label">Get in touch</p>
         <h2>Let's work together</h2>
         <p>Have a project idea or just want to say hello?</p>
@@ -234,6 +230,9 @@
           <button class="button button-secondary" id="copy-email-button" type="button">Copy Email</button>
         </div>
         <p class="copy-status" id="copy-email-status" role="status" aria-live="polite"></p>
+        <div class="social-links" aria-label="Social profiles">
+          <a href="https://github.com/mathanrahul" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
       </div>
     </section>
   </main>
@@ -244,6 +243,40 @@
       <a href="#home">Back to top</a>
     </div>
   </footer>
-  <script src="script.js?v=3"></script>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <div class="project-dialog-inner">
+      <div class="project-dialog-header">
+        <div>
+          <p class="section-label">Project details</p>
+          <h2 id="project-dialog-title"></h2>
+        </div>
+        <button class="dialog-close" id="project-dialog-close" type="button" aria-label="Close project details">×</button>
+      </div>
+      <div class="project-dialog-body">
+        <section>
+          <h3>Description</h3>
+          <p id="project-dialog-description"></p>
+        </section>
+        <section id="project-objective-section" hidden>
+          <h3>Objective</h3>
+          <p id="project-dialog-objective"></p>
+        </section>
+        <section id="project-workflow-section" hidden>
+          <h3>Conceptual workflow</h3>
+          <ol id="project-dialog-workflow"></ol>
+        </section>
+        <section>
+          <h3>Technologies</h3>
+          <ul class="project-tech-list" id="project-dialog-technologies"></ul>
+        </section>
+        <section>
+          <h3>Project links</h3>
+          <div class="project-dialog-links" id="project-dialog-links"></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
