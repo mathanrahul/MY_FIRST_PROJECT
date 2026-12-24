@@ -14,6 +14,14 @@ const projectDialogLinks = document.querySelector("#project-dialog-links");
 const copyEmailButton = document.querySelector("#copy-email-button");
 const copyEmailStatus = document.querySelector("#copy-email-status");
 const backToTopButton = document.querySelector("#back-to-top");
+const mobileSearchButton = document.querySelector("#mobile-search-button");
+const searchDialog = document.querySelector("#search-dialog");
+const searchDialogInput = document.querySelector("#portfolio-search-input");
+const searchResults = document.querySelector("#search-results");
+const searchStatus = document.querySelector("#search-status");
+const terminalForm = document.querySelector("#terminal-form");
+const terminalInput = document.querySelector("#terminal-input");
+const terminalOutput = document.querySelector("#terminal-output");
 const emailAddress = "mathanrahul0@gmail.com";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let lastProjectTrigger = null;
@@ -47,6 +55,113 @@ const projects = {
 document.documentElement.classList.add("js");
 year.textContent = new Date().getFullYear();
 
+document.querySelector("#stat-project-count").textContent = String(document.querySelectorAll("[data-project-card]").length);
+document.querySelector("#stat-skill-count").textContent = String(document.querySelectorAll(".skill-card").length);
+const cgpaDetails = [...document.querySelectorAll("#education .education-details")]
+  .find((detail) => /cgpa:/i.test(detail.textContent));
+const cgpaMatch = cgpaDetails?.textContent.match(/CGPA:\s*([0-9]+(?:\.[0-9]+)?)/i);
+document.querySelector("#stat-cgpa").textContent = cgpaMatch ? cgpaMatch[1] : "—";
+
+const learningStatuses = {
+  completed: "Completed",
+  "currently-learning": "Currently Learning",
+  "next-learning": "Next Learning"
+};
+const degreeCard = document.querySelector("#education .education-item:first-child .education-card");
+const degreeStatus = degreeCard?.querySelector(".education-status")?.textContent.trim().toLowerCase();
+const learningEntries = degreeStatus === "completed" ? [{
+  status: "completed",
+  title: degreeCard.querySelector("h3").textContent.trim(),
+  institution: degreeCard.querySelector(".education-school").textContent.trim(),
+  details: degreeCard.querySelector(".education-details").textContent.replace(/\s+/g, " ").trim()
+}] : [];
+const learningTimeline = document.querySelector("#learning-timeline");
+
+learningEntries.forEach((entry) => {
+  const statusLabel = learningStatuses[entry.status];
+  if (!statusLabel) return;
+
+  const item = document.createElement("li");
+  item.className = `learning-entry ${entry.status}`;
+  item.dataset.reveal = "";
+
+  const header = document.createElement("div");
+  header.className = "learning-entry-header";
+
+  const title = document.createElement("h3");
+  title.textContent = entry.title;
+
+  const status = document.createElement("span");
+  status.className = `learning-status ${entry.status}`;
+  status.textContent = statusLabel;
+  header.append(title, status);
+
+  const institution = document.createElement("p");
+  institution.textContent = entry.institution;
+
+  const details = document.createElement("p");
+  details.className = "learning-entry-details";
+  details.textContent = entry.details;
+
+  item.append(header, institution, details);
+  learningTimeline.append(item);
+});
+
+function renderCertificateGallery(certificates) {
+  const section = document.querySelector("#certificates");
+  const gallery = document.querySelector("#certificate-gallery");
+  const template = document.querySelector("#certificate-card-template");
+  gallery.replaceChildren();
+
+  certificates.forEach((certificate) => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    const image = card.querySelector(".certificate-image");
+    if (certificate.image) {
+      image.src = certificate.image;
+      image.alt = certificate.imageAlt || certificate.title;
+      image.hidden = false;
+    } else {
+      image.remove();
+    }
+    card.querySelector("[data-certificate-title]").textContent = certificate.title;
+    card.querySelector("[data-certificate-issuer]").textContent = certificate.issuer;
+    const date = card.querySelector("[data-certificate-date]");
+    date.textContent = certificate.date || "";
+    date.hidden = !certificate.date;
+    gallery.append(card);
+  });
+
+  section.hidden = certificates.length === 0;
+}
+
+function renderWorkExperience(entries) {
+  const section = document.querySelector("#experience");
+  const list = document.querySelector("#experience-list");
+  const template = document.querySelector("#experience-card-template");
+  list.replaceChildren();
+
+  entries.forEach((experience) => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.querySelector("[data-experience-role]").textContent = experience.role;
+    card.querySelector("[data-experience-company]").textContent = experience.company;
+    card.querySelector("[data-experience-period]").textContent = experience.period;
+    card.querySelector("[data-experience-description]").textContent = experience.description;
+    list.append(card);
+  });
+
+  section.hidden = entries.length === 0;
+}
+
+renderCertificateGallery([]);
+renderWorkExperience([]);
+
+function closeMobileNavigation() {
+  navLinks.classList.remove("open");
+  navToggle.classList.remove("active");
+  navToggle.setAttribute("aria-expanded", "false");
+  navToggle.setAttribute("aria-label", "Open navigation menu");
+}
+
 navToggle.addEventListener("click", () => {
   const isOpen = navLinks.classList.toggle("open");
   navToggle.classList.toggle("active", isOpen);
@@ -55,12 +170,7 @@ navToggle.addEventListener("click", () => {
 });
 
 navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    navToggle.classList.remove("active");
-    navToggle.setAttribute("aria-expanded", "false");
-    navToggle.setAttribute("aria-label", "Open navigation menu");
-  });
+  link.addEventListener("click", closeMobileNavigation);
 });
 
 themeToggle.addEventListener("click", () => {
@@ -74,6 +184,83 @@ themeToggle.addEventListener("click", () => {
   const nextLabel = isLight ? "Switch to light theme" : "Switch to dark theme";
   themeToggle.setAttribute("aria-label", nextLabel);
   themeToggle.setAttribute("title", nextLabel);
+});
+
+function openQuickSearch() {
+  closeMobileNavigation();
+  if (!searchDialog.open) searchDialog.showModal();
+  searchDialogInput.focus();
+}
+
+mobileSearchButton.addEventListener("click", openQuickSearch);
+document.querySelector("#search-dialog-close").addEventListener("click", () => {
+  searchDialog.close();
+});
+
+const searchableSections = [...document.querySelectorAll("main > section[id]")]
+  .filter((section) => !section.hidden);
+
+function renderSearchResults(query) {
+  searchResults.replaceChildren();
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery) {
+    searchStatus.textContent = "Start typing to search portfolio sections.";
+    return;
+  }
+
+  const matches = searchableSections.filter((section) =>
+    section.textContent.toLowerCase().includes(normalizedQuery)
+  );
+
+  searchStatus.textContent = matches.length
+    ? `${matches.length} section${matches.length === 1 ? "" : "s"} found.`
+    : "No matching sections found.";
+
+  matches.forEach((section) => {
+    const title = section.querySelector("h1, h2")?.textContent.trim()
+      || section.getAttribute("aria-label")
+      || section.id;
+    const summary = section.textContent.replace(/\s+/g, " ").trim().slice(0, 120);
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `#${section.id}`;
+    link.dataset.searchTarget = section.id;
+
+    const titleLine = document.createElement("span");
+    titleLine.className = "search-result-title";
+    titleLine.textContent = title;
+    const summaryLine = document.createElement("span");
+    summaryLine.className = "search-result-summary";
+    summaryLine.textContent = summary;
+    link.append(titleLine, summaryLine);
+    item.append(link);
+    searchResults.append(item);
+  });
+}
+
+searchDialogInput.addEventListener("input", () => {
+  renderSearchResults(searchDialogInput.value);
+});
+
+searchResults.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-search-target]");
+  if (!link) return;
+  event.preventDefault();
+
+  const section = document.getElementById(link.dataset.searchTarget);
+  searchDialog.close();
+  if (!section) return;
+
+  history.pushState(null, "", `#${section.id}`);
+  section.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  updateNavigationAndBackToTop();
+});
+
+window.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    openQuickSearch();
+  }
 });
 
 const typingText = document.querySelector("#typing-text");
@@ -173,6 +360,68 @@ projectDialog.addEventListener("click", (event) => {
 
 projectDialog.addEventListener("close", () => {
   if (lastProjectTrigger?.isConnected) lastProjectTrigger.focus();
+});
+
+function appendTerminalLine(text, className = "terminal-result") {
+  const line = document.createElement("p");
+  line.className = className;
+  line.textContent = text;
+  terminalOutput.append(line);
+  terminalOutput.scrollTop = terminalOutput.scrollHeight;
+}
+
+terminalForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const command = terminalInput.value.trim().toLowerCase();
+  terminalInput.value = "";
+  if (!command) return;
+
+  if (command === "clear") {
+    terminalOutput.replaceChildren();
+    return;
+  }
+
+  appendTerminalLine(`$ ${command}`, "terminal-command");
+
+  if (command === "help") {
+    [
+      "help — list available commands",
+      "about — read the existing About Me summary",
+      "skills — list the skills shown on this portfolio",
+      "projects — list the featured projects",
+      "contact — show the available contact links",
+      "clear — clear this terminal"
+    ].forEach((line) => appendTerminalLine(line));
+    return;
+  }
+
+  if (command === "about") {
+    appendTerminalLine(document.querySelector(".about-grid > p").textContent.trim());
+    return;
+  }
+
+  if (command === "skills") {
+    document.querySelectorAll(".skill-name").forEach((skill) => {
+      appendTerminalLine(`• ${skill.textContent.trim()}`);
+    });
+    return;
+  }
+
+  if (command === "projects") {
+    document.querySelectorAll("[data-project-card]").forEach((card) => {
+      const title = card.querySelector("h3").textContent.trim();
+      appendTerminalLine(`• ${title}`);
+    });
+    return;
+  }
+
+  if (command === "contact") {
+    appendTerminalLine(`Email: ${emailAddress}`);
+    appendTerminalLine(`GitHub: ${document.querySelector(".social-links a").href}`);
+    return;
+  }
+
+  appendTerminalLine(`Command not found: ${command}. Type "help" to see available commands.`);
 });
 
 function copyWithFallback(text) {

@@ -6,7 +6,7 @@
   <meta name="description" content="Portfolio of Mathan Rahul, a fresher graduate and aspiring web developer">
   <title>Mathan Rahul | Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <header class="site-header">
@@ -22,6 +22,12 @@
         <li><a href="#education">Education</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="mobile-search-item">
+          <button class="nav-search-button" id="mobile-search-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
+            Search sections
+          </button>
+        </li>
       </ul>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
         <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
@@ -47,6 +53,23 @@
         <figure class="hero-photo" data-reveal>
           <img src="assets/profile-home.jpeg" alt="Mathan Rahul in a black suit" fetchpriority="high">
         </figure>
+      </div>
+    </section>
+
+    <section class="stats-section" id="stats" aria-label="Portfolio statistics" data-reveal>
+      <div class="container stats-grid">
+        <article class="stat-card">
+          <strong id="stat-project-count">—</strong>
+          <span>Projects</span>
+        </article>
+        <article class="stat-card">
+          <strong id="stat-skill-count">—</strong>
+          <span>Skills</span>
+        </article>
+        <article class="stat-card">
+          <strong id="stat-cgpa">—</strong>
+          <span>CGPA</span>
+        </article>
       </div>
     </section>
 
@@ -152,6 +175,20 @@
       </div>
     </section>
 
+    <section class="section section-tinted" id="learning">
+      <div class="container">
+        <p class="section-label">Learning Journey</p>
+        <h2>Milestones so far</h2>
+        <p class="learning-intro">Only milestones with confirmed details are shown.</p>
+        <div class="learning-status-key" aria-label="Learning status key">
+          <span class="learning-status completed">Completed</span>
+          <span class="learning-status currently-learning">Currently Learning</span>
+          <span class="learning-status next-learning">Next Learning</span>
+        </div>
+        <ol class="learning-timeline" id="learning-timeline" aria-label="Learning milestones"></ol>
+      </div>
+    </section>
+
     <section class="section section-tinted" id="projects">
       <div class="container">
         <p class="section-label">My work</p>
@@ -219,6 +256,60 @@
       </div>
     </section>
 
+    <section class="section" id="terminal">
+      <div class="container">
+        <p class="section-label">Portfolio terminal</p>
+        <h2>Explore by command</h2>
+        <div class="terminal-window" data-reveal>
+          <div class="terminal-titlebar">
+            <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Mathan Rahul · portfolio</span>
+          </div>
+          <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-relevant="additions">
+            <p class="terminal-welcome">Portfolio-only terminal. Type <code>help</code> to see available commands.</p>
+          </div>
+          <form class="terminal-form" id="terminal-form">
+            <label class="visually-hidden" for="terminal-input">Enter a portfolio command</label>
+            <span aria-hidden="true">$</span>
+            <input id="terminal-input" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help">
+            <button class="button" type="submit">Run</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certificates" aria-labelledby="certificates-title" hidden>
+      <div class="container">
+        <p class="section-label">Certificates</p>
+        <h2 id="certificates-title">Certificate gallery</h2>
+        <div class="certificate-gallery" id="certificate-gallery"></div>
+      </div>
+    </section>
+    <template id="certificate-card-template">
+      <article class="certificate-card">
+        <img class="certificate-image" alt="" loading="lazy" hidden>
+        <h3 data-certificate-title></h3>
+        <p data-certificate-issuer></p>
+        <time data-certificate-date></time>
+      </article>
+    </template>
+
+    <section class="section" id="experience" aria-labelledby="experience-title" hidden>
+      <div class="container">
+        <p class="section-label">Work Experience</p>
+        <h2 id="experience-title">Experience</h2>
+        <div class="experience-list" id="experience-list"></div>
+      </div>
+    </section>
+    <template id="experience-card-template">
+      <article class="experience-card">
+        <h3 data-experience-role></h3>
+        <p data-experience-company></p>
+        <p data-experience-period></p>
+        <p data-experience-description></p>
+      </article>
+    </template>
+
     <section class="section contact" id="contact">
       <div class="container contact-content" data-reveal>
         <p class="section-label">Get in touch</p>
@@ -277,6 +368,22 @@
       </div>
     </div>
   </dialog>
-  <script src="script.js?v=5"></script>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+    <div class="search-dialog-inner">
+      <div class="search-dialog-header">
+        <div>
+          <p class="section-label">Quick Search</p>
+          <h2 id="search-dialog-title">Find a section</h2>
+        </div>
+        <button class="dialog-close" id="search-dialog-close" type="button" aria-label="Close search">×</button>
+      </div>
+      <label class="visually-hidden" for="portfolio-search-input">Search portfolio sections</label>
+      <input class="search-input" id="portfolio-search-input" type="search" autocomplete="off" placeholder="Search projects, skills, education...">
+      <p class="search-hint">Press Ctrl+K to open search.</p>
+      <p class="search-status" id="search-status" role="status" aria-live="polite">Start typing to search portfolio sections.</p>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </dialog>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
