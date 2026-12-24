@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Mathan Rahul, a fresher graduate and aspiring web developer">
+  <title>Mathan Rahul | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="#home">Mathan Rahul | Portfolio</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="eyebrow">Fresher Graduate & Web Enthusiast</p>
+          <h1>Mathan Rahul</h1>
+          <p class="hero-role">Aspiring Web Developer</p>
+          <p class="hero-text">A motivated graduate eager to begin a career in web development. I enjoy learning new tools and creating clean, accessible digital experiences.</p>
+          <div class="hero-actions">
+            <a class="button" href="#projects">View my work</a>
+            <a class="button button-secondary" href="#contact">Contact me</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/profile-home.jpeg" alt="Mathan Rahul in a black suit" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <p class="section-label">About Me</p>
+        <h2>A fresh perspective, ready to grow</h2>
+        <div class="about-grid">
+          <figure class="about-photo">
+            <img src="assets/profile-home.jpeg" alt="Mathan Rahul in a black suit" loading="lazy">
+          </figure>
+          <p>I am a recent graduate with a strong interest in web development and digital technology. I am looking for an opportunity to apply my knowledge, learn from experienced professionals, and contribute to practical projects.</p>
+          <div class="skills" aria-label="Skills">
+            <span>Microsoft Excel</span><span>Microsoft Word</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="education">
+      <div class="container">
+        <p class="section-label">My background</p>
+        <h2>Education</h2>
+        <ol class="education-timeline" aria-label="Education history">
+          <li class="education-item">
+            <figure class="education-campus">
+              <img src="assets/einstein-college-campus.jpeg" alt="Entrance and campus of Einstein College of Engineering" loading="lazy" decoding="async">
+              <figcaption>Photo: <a href="https://collegedunia.com/college/13436-einstein-college-of-engineering-tirunelveli/gallery" target="_blank" rel="noopener noreferrer">Einstein College of Engineering gallery on Collegedunia</a></figcaption>
+            </figure>
+            <article class="education-card">
+              <div class="education-heading">
+                <div>
+                  <h3>BE Computer Science and Engineering</h3>
+                  <p class="education-school">Einstein College of Engineering, Anna University</p>
+                </div>
+                <span class="education-status">Completed</span>
+              </div>
+              <p class="education-details">2022–2026 <span aria-hidden="true">·</span> CGPA: 8.0</p>
+            </article>
+          </li>
+          <li class="education-item">
+            <figure class="education-campus">
+              <img src="assets/raja-school-campus.jpeg" alt="Campus building of Raja Matric HR Sec School" loading="lazy" decoding="async">
+              <figcaption>Photo: <a href="https://www.rajaschools.org/gallery/" target="_blank" rel="noopener noreferrer">Raja Matric HR Sec School gallery</a></figcaption>
+            </figure>
+            <div class="education-school-cards">
+              <article class="education-card">
+                <div class="education-heading">
+                  <div>
+                    <h3>Higher Secondary (12th)</h3>
+                    <p class="education-school">Raja Matric HR Sec School</p>
+                  </div>
+                </div>
+                <p class="education-details">2022 <span aria-hidden="true">·</span> 73.5%</p>
+              </article>
+              <article class="education-card">
+                <div class="education-heading">
+                  <div>
+                    <h3>Secondary School (10th)</h3>
+                    <p class="education-school">Raja Matric HR Sec School</p>
+                  </div>
+                </div>
+                <p class="education-details">2020 <span aria-hidden="true">·</span> 88.8%</p>
+              </article>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="projects">
+      <div class="container">
+        <p class="section-label">My work</p>
+        <h2>Featured projects</h2>
+        <div class="project-grid">
+          <article class="project-card featured-project">
+            <figure class="project-image">
+              <svg viewBox="0 0 480 280" role="img" aria-labelledby="drowsiness-title drowsiness-description">
+                <title id="drowsiness-title">Driver drowsiness detection concept illustration</title>
+                <desc id="drowsiness-description">A driver with closed eyes is framed by blue facial detection markers, with a red warning alert.</desc>
+                <defs>
+                  <linearGradient id="screen-gradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#14294b" />
+                    <stop offset="1" stop-color="#10182b" />
+                  </linearGradient>
+                  <linearGradient id="face-gradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#e9b69b" />
+                    <stop offset="1" stop-color="#b97868" />
+                  </linearGradient>
+                </defs>
+
+                <rect x="8" y="8" width="464" height="264" rx="20" fill="url(#screen-gradient)" stroke="#263e63" stroke-width="2" />
+                <path d="M28 37h12M28 37v12M452 37h-12M452 37v12M28 243h12M28 243v-12M452 243h-12M452 243v-12" fill="none" stroke="#42b9ff" stroke-linecap="round" stroke-width="3" />
+                <text x="42" y="61" fill="#77cfff" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">DRIVER MONITORING</text>
+
+                <path d="M143 221c9-39 33-59 83-59s74 20 83 59v22H143z" fill="#263a59" />
+                <path d="M184 193c10-14 24-21 42-21s32 7 42 21l-9 48h-66z" fill="#314b72" />
+                <path d="M176 117c0-43 22-69 57-69s57 26 57 69v29c0 37-26 65-57 65s-57-28-57-65z" fill="url(#face-gradient)" />
+                <path d="M175 112c-3-42 19-70 58-70 36 0 57 27 58 65-13-8-20-22-22-36-19 14-48 20-91 17z" fill="#242333" />
+                <path d="M191 126c9 8 19 8 28 0M239 126c9 8 19 8 28 0" fill="none" stroke="#553d42" stroke-linecap="round" stroke-width="4" />
+                <path d="M195 116l19 1M243 117l19-1" fill="none" stroke="#263348" stroke-linecap="round" stroke-width="2" />
+                <path d="M224 130l-5 20 10 2M208 162c15 8 29 8 43 0" fill="none" stroke="#8c5350" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" />
+
+                <rect x="163" y="51" width="140" height="173" rx="42" fill="none" stroke="#42b9ff" stroke-width="2" stroke-dasharray="7 5" />
+                <rect x="186" y="108" width="37" height="26" rx="5" fill="none" stroke="#5ac8ff" stroke-width="2" />
+                <rect x="237" y="108" width="37" height="26" rx="5" fill="none" stroke="#5ac8ff" stroke-width="2" />
+                <circle cx="187" cy="109" r="3" fill="#a2e6ff" />
+                <circle cx="273" cy="109" r="3" fill="#a2e6ff" />
+
+                <circle cx="362" cy="91" r="37" fill="#461f31" stroke="#ff5d73" stroke-width="2" />
+                <path d="M362 68l20 36h-40z" fill="#ff5d73" />
+                <path d="M362 80v11" stroke="#fff" stroke-linecap="round" stroke-width="3" />
+                <circle cx="362" cy="97" r="1.8" fill="#fff" />
+                <text x="362" y="148" fill="#ff8594" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">DROWSINESS ALERT</text>
+                <circle cx="350" cy="207" r="4" fill="#ff5d73" />
+                <text x="362" y="211" fill="#aebbd0" font-family="Arial, sans-serif" font-size="10">Eyes closed</text>
+              </svg>
+              <figcaption>Concept Illustration</figcaption>
+            </figure>
+            <div class="project-details">
+              <span class="project-label">Final Year Project</span>
+              <h3>AI-Based Driver Drowsiness Detection System</h3>
+              <p>An AI-based system designed to detect driver drowsiness by monitoring signs of sleepiness and alerting the driver to help improve road safety.</p>
+            </div>
+          </article>
+          <article class="project-card expense-project">
+            <span class="project-label">Personal Project</span>
+            <h3>Personal Expense Tracker</h3>
+            <p>A simple income and expense tracker with dated transactions, automatic balance calculations, and saved history.</p>
+            <a class="button project-button" href="expense-tracker/index.html">View Project</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-content">
+        <p class="section-label">Get in touch</p>
+        <h2>Let's work together</h2>
+        <p>Have a project idea or just want to say hello?</p>
+        <p><strong>mathanrahul0@gmail.com</strong></p>
+        <a class="button" href="mailto:mathanrahul0@gmail.com">Email Me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>&copy; <span id="year"></span> Mathan Rahul | Portfolio</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
