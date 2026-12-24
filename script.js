@@ -1,6 +1,11 @@
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 const year = document.querySelector("#year");
+const projectDetailsToggle = document.querySelector(".project-details-toggle");
+const projectDetails = document.querySelector("#driver-project-details");
+const copyEmailButton = document.querySelector("#copy-email-button");
+const copyEmailStatus = document.querySelector("#copy-email-status");
+const emailAddress = "mathanrahul0@gmail.com";
 
 year.textContent = new Date().getFullYear();
 
@@ -18,4 +23,42 @@ navLinks.querySelectorAll("a").forEach((link) => {
     navToggle.setAttribute("aria-expanded", "false");
     navToggle.setAttribute("aria-label", "Open navigation menu");
   });
+});
+
+projectDetailsToggle.addEventListener("click", () => {
+  const isExpanded = projectDetailsToggle.getAttribute("aria-expanded") === "true";
+  projectDetailsToggle.setAttribute("aria-expanded", String(!isExpanded));
+  projectDetails.hidden = isExpanded;
+  projectDetailsToggle.textContent = isExpanded ? "Project Details" : "Hide Details";
+});
+
+function copyWithFallback(text) {
+  const temporaryInput = document.createElement("textarea");
+  temporaryInput.value = text;
+  temporaryInput.setAttribute("readonly", "");
+  temporaryInput.style.position = "fixed";
+  temporaryInput.style.opacity = "0";
+  document.body.append(temporaryInput);
+  temporaryInput.select();
+  const copied = document.execCommand("copy");
+  temporaryInput.remove();
+  return copied;
+}
+
+copyEmailButton.addEventListener("click", async () => {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(emailAddress);
+    } else if (!copyWithFallback(emailAddress)) {
+      throw new Error("Clipboard access is unavailable.");
+    }
+
+    copyEmailButton.textContent = "Copied!";
+    copyEmailStatus.textContent = "Email address copied to clipboard.";
+    window.setTimeout(() => {
+      copyEmailButton.textContent = "Copy Email";
+    }, 1800);
+  } catch (error) {
+    copyEmailStatus.textContent = "Unable to copy automatically. Please copy mathanrahul0@gmail.com manually.";
+  }
 });

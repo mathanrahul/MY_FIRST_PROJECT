@@ -17,6 +17,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -29,12 +30,13 @@
       <div class="container hero-layout">
         <div class="hero-content">
           <p class="eyebrow">Fresher Graduate & Web Enthusiast</p>
+          <p class="work-badge"><span aria-hidden="true"></span>Open to Work</p>
           <h1>Mathan Rahul</h1>
           <p class="hero-role">Aspiring Web Developer</p>
           <p class="hero-text">A motivated graduate eager to begin a career in web development. I enjoy learning new tools and creating clean, accessible digital experiences.</p>
           <div class="hero-actions">
-            <a class="button" href="#projects">View my work</a>
-            <a class="button button-secondary" href="#contact">Contact me</a>
+            <a class="button" href="#projects">View Projects</a>
+            <a class="button button-secondary" href="#contact">Contact Me</a>
           </div>
         </div>
         <figure class="hero-photo">
@@ -52,9 +54,51 @@
             <img src="assets/profile-home.jpeg" alt="Mathan Rahul in a black suit" loading="lazy">
           </figure>
           <p>I am a recent graduate with a strong interest in web development and digital technology. I am looking for an opportunity to apply my knowledge, learn from experienced professionals, and contribute to practical projects.</p>
-          <div class="skills" aria-label="Skills">
-            <span>Microsoft Excel</span><span>Microsoft Word</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
-          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="skills">
+      <div class="container">
+        <p class="section-label">My toolkit</p>
+        <h2>Technical Skills</h2>
+        <div class="skill-grid">
+          <article class="skill-card skill-python">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="34" rx="6" /><path d="m16 20-5 4 5 4m8-8-5 8m11-8v8m5-8v8" /></svg>
+            </span>
+            <span class="skill-name">Python</span>
+          </article>
+          <article class="skill-card skill-excel">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="36" rx="4" /><path d="M9 17h30M9 29h30M19 17v25m10-25v25" /></svg>
+            </span>
+            <span class="skill-name">Microsoft Excel</span>
+          </article>
+          <article class="skill-card skill-word">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M13 5h15l9 9v29H13z" /><path d="M28 5v10h9M18 24l3 12 4-9 4 9 3-12" /></svg>
+            </span>
+            <span class="skill-name">Microsoft Word</span>
+          </article>
+          <article class="skill-card skill-html">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="m18 14-10 10 10 10M30 14l10 10-10 10M27 10l-6 28" /></svg>
+            </span>
+            <span class="skill-name">HTML</span>
+          </article>
+          <article class="skill-card skill-css">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="m10 7 3 34 11 4 11-4 3-34z" /><path d="M17 16h15l-1 7H18l1 7h12l-1 7-6 2-6-2" /></svg>
+            </span>
+            <span class="skill-name">CSS</span>
+          </article>
+          <article class="skill-card skill-javascript">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="5" /><path d="M25 17v15c0 3-2 5-5 5-2 0-4-1-5-3m21-13c-1-2-3-3-5-3-3 0-5 2-5 4s1 3 5 4 5 2 5 5-2 5-6 5c-3 0-5-1-7-3" /></svg>
+            </span>
+            <span class="skill-name">JavaScript</span>
+          </article>
         </div>
       </div>
     </section>
@@ -163,6 +207,17 @@
               <span class="project-label">Final Year Project</span>
               <h3>AI-Based Driver Drowsiness Detection System</h3>
               <p>An AI-based system designed to detect driver drowsiness by monitoring signs of sleepiness and alerting the driver to help improve road safety.</p>
+              <button class="button button-secondary project-details-toggle" type="button" aria-expanded="false" aria-controls="driver-project-details">Project Details</button>
+              <div class="project-expanded" id="driver-project-details" hidden>
+                <h4>Objective</h4>
+                <p>Detect signs of driver sleepiness and alert the driver to help improve road safety.</p>
+                <h4>Conceptual workflow</h4>
+                <ol>
+                  <li>Monitor the driver for signs of sleepiness.</li>
+                  <li>Detect possible drowsiness.</li>
+                  <li>Alert the driver.</li>
+                </ol>
+              </div>
             </div>
           </article>
           <article class="project-card expense-project">
@@ -181,7 +236,11 @@
         <h2>Let's work together</h2>
         <p>Have a project idea or just want to say hello?</p>
         <p><strong>mathanrahul0@gmail.com</strong></p>
-        <a class="button" href="mailto:mathanrahul0@gmail.com">Email Me</a>
+        <div class="contact-actions">
+          <a class="button" href="mailto:mathanrahul0@gmail.com">Email Me</a>
+          <button class="button button-secondary" id="copy-email-button" type="button">Copy Email</button>
+        </div>
+        <p class="copy-status" id="copy-email-status" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
