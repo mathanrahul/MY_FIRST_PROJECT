@@ -10,6 +10,12 @@ const incomeOutput = document.querySelector("#income-total");
 const expenseOutput = document.querySelector("#expense-total");
 const countOutput = document.querySelector("#transaction-count");
 const dateInput = document.querySelector("#date");
+const currencyFormatter = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
 
 let transactions = [];
 let storageReady = true;
@@ -63,10 +69,7 @@ function saveTransactions(nextTransactions) {
 }
 
 function formatAmount(amount) {
-  return amount.toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
+  return currencyFormatter.format(amount);
 }
 
 function formatDate(date) {

@@ -23,7 +23,7 @@ a { color:inherit; text-decoration:none; } ul { list-style:none; }
 .hero h1 { width:fit-content; margin:8px 0 2px; background:linear-gradient(90deg,#46a9ff 0%,#a279ff 52%,#42e1d1 100%); background-clip:text; -webkit-background-clip:text; color:transparent; filter:drop-shadow(0 0 12px rgba(66,185,255,.2)); font-size:clamp(3.25rem,9vw,6.5rem); line-height:.98; letter-spacing:-.07em; }
 .work-badge { display:inline-flex; align-items:center; gap:9px; margin-top:18px; padding:7px 12px; border:1px solid rgba(86,214,160,.28); border-radius:999px; background:rgba(86,214,160,.09); color:#a5f0cb; font-size:.8rem; font-weight:800; }
 .work-badge span { width:8px; height:8px; border-radius:50%; background:#56d6a0; box-shadow:0 0 12px rgba(86,214,160,.75); animation:status-pulse 2s ease-in-out infinite; }
-.hero-role { color:var(--primary); font-size:clamp(1.4rem,4vw,2.25rem); font-weight:800; }
+.hero-role { max-width:620px; color:var(--primary); font-size:clamp(1rem,2.6vw,1.65rem); font-weight:800; line-height:1.3; }
 .hero-text { max-width:610px; margin-top:22px; color:var(--muted); font-size:clamp(1.05rem,2vw,1.25rem); }
 .hero-actions { display:flex; gap:12px; margin-top:32px; }
 .button { display:inline-block; padding:12px 20px; border:1px solid var(--primary); border-radius:8px; background:var(--primary); color:#fff; font-weight:800; transition:transform 180ms ease,background 180ms ease; }
@@ -58,8 +58,11 @@ a { color:inherit; text-decoration:none; } ul { list-style:none; }
 .education-campus img { display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover; }
 .education-campus figcaption { padding:8px 12px; color:var(--muted); font-size:.75rem; }
 .education-campus a { color:#83cfff; text-decoration:underline; text-underline-offset:2px; }
-.education-school-cards { display:grid; gap:14px; }
 .education-card { padding:22px 24px; border:1px solid var(--border); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); }
+.school-records { display:grid; gap:14px; margin-top:14px; }
+.school-record + .school-record { padding-top:14px; border-top:1px solid var(--border); }
+.school-record h4 { margin:0; font-size:.98rem; }
+.school-record .education-details { margin-top:4px; }
 .education-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
 .education-heading h3 { margin:0; font-size:1.15rem; }
 .education-school { margin-top:5px; color:var(--muted); }
