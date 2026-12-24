@@ -47,11 +47,20 @@ function copyWithFallback(text) {
 
 copyEmailButton.addEventListener("click", async () => {
   try {
+    let copied = false;
+
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(emailAddress);
-    } else if (!copyWithFallback(emailAddress)) {
-      throw new Error("Clipboard access is unavailable.");
+      try {
+        await navigator.clipboard.writeText(emailAddress);
+        copied = true;
+      } catch (error) {
+        copied = copyWithFallback(emailAddress);
+      }
+    } else {
+      copied = copyWithFallback(emailAddress);
     }
+
+    if (!copied) throw new Error("Clipboard access is unavailable.");
 
     copyEmailButton.textContent = "Copied!";
     copyEmailStatus.textContent = "Email address copied to clipboard.";
