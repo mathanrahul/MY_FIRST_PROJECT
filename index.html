@@ -6,7 +6,7 @@
   <meta name="description" content="Portfolio of Mathan Rahul, a fresher graduate and aspiring web developer">
   <title>Mathan Rahul | Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <header class="site-header">
@@ -21,6 +21,7 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
         <li><a href="#contact">Contact</a></li>
         <li class="mobile-search-item">
           <button class="nav-search-button" id="mobile-search-button" type="button">
@@ -278,22 +279,25 @@
       </div>
     </section>
 
-    <section class="section" id="certificates" aria-labelledby="certificates-title" hidden>
+    <section class="section section-tinted" id="achievements" aria-labelledby="achievements-title">
       <div class="container">
-        <p class="section-label">Certificates</p>
-        <h2 id="certificates-title">Certificate gallery</h2>
+        <p class="section-label">Achievements &amp; Certificates</p>
+        <h2 id="achievements-title">Achievements &amp; Certificates</h2>
         <div class="certificate-gallery" id="certificate-gallery"></div>
       </div>
     </section>
     <template id="certificate-card-template">
       <article class="certificate-card">
-        <img class="certificate-image" alt="" loading="lazy" hidden>
+        <figure class="certificate-preview">
+          <img class="certificate-image" alt="" loading="lazy" decoding="async">
+        </figure>
+        <span class="certificate-category" data-certificate-category></span>
         <h3 data-certificate-title></h3>
         <p data-certificate-issuer></p>
-        <time data-certificate-date></time>
+        <p class="certificate-details" data-certificate-details></p>
+        <div class="certificate-actions" data-certificate-actions></div>
       </article>
     </template>
-
     <section class="section" id="experience" aria-labelledby="experience-title" hidden>
       <div class="container">
         <p class="section-label">Work Experience</p>
@@ -384,6 +388,17 @@
       <ul class="search-results" id="search-results"></ul>
     </div>
   </dialog>
-  <script src="script.js?v=6"></script>
+  <dialog class="certificate-viewer" id="certificate-viewer" aria-labelledby="certificate-viewer-title">
+    <div class="certificate-viewer-content">
+      <div class="certificate-viewer-header">
+        <h2 id="certificate-viewer-title">Certificate</h2>
+        <button class="dialog-close certificate-viewer-close" id="certificate-viewer-close" type="button" aria-label="Close certificate">×</button>
+      </div>
+      <figure class="certificate-viewer-figure">
+        <img id="certificate-viewer-image" alt="">
+      </figure>
+    </div>
+  </dialog>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
