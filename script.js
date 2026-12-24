@@ -19,12 +19,17 @@ const searchDialog = document.querySelector("#search-dialog");
 const searchDialogInput = document.querySelector("#portfolio-search-input");
 const searchResults = document.querySelector("#search-results");
 const searchStatus = document.querySelector("#search-status");
+const certificateGallery = document.querySelector("#certificate-gallery");
+const certificateViewer = document.querySelector("#certificate-viewer");
+const certificateViewerTitle = document.querySelector("#certificate-viewer-title");
+const certificateViewerImage = document.querySelector("#certificate-viewer-image");
 const terminalForm = document.querySelector("#terminal-form");
 const terminalInput = document.querySelector("#terminal-input");
 const terminalOutput = document.querySelector("#terminal-output");
 const emailAddress = "mathanrahul0@gmail.com";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let lastProjectTrigger = null;
+let lastCertificateTrigger = null;
 let scrollUpdateScheduled = false;
 
 const projects = {
@@ -76,6 +81,146 @@ const learningEntries = degreeStatus === "completed" ? [{
   details: degreeCard.querySelector(".education-details").textContent.replace(/\s+/g, " ").trim()
 }] : [];
 const learningTimeline = document.querySelector("#learning-timeline");
+const certificateEntries = [
+  {
+    category: "Achievement",
+    title: "Carrom Singles — Runner-up",
+    details: "Academic Year: 2017–2018",
+    issuer: "Raja Matric HR Sec School",
+    images: [
+      {
+        src: "assets/certificates/carrom-singles-runner-up-2017-2018.jpg",
+        alt: "Original school certificate for Carrom Singles runner-up, academic year 2017–2018"
+      }
+    ]
+  },
+  {
+    category: "Achievement",
+    title: "Carrom Singles — Winner",
+    details: "Academic Year: 2015–2016",
+    issuer: "Raja Matric HR Sec School",
+    images: [
+      {
+        src: "assets/certificates/carrom-singles-winner-2015-2016.jpg",
+        alt: "Original school certificate for Carrom Singles winner, academic year 2015–2016"
+      }
+    ]
+  },
+  {
+    category: "Achievement",
+    title: "Horse and Rider Relay (100m) — First Place",
+    details: "Academic Year: 2018–2019",
+    issuer: "Raja Matric HR Sec School",
+    images: [
+      {
+        src: "assets/certificates/horse-rider-relay-first-place-2018-2019.jpg",
+        alt: "Original certificate for first place in Horse and Rider Relay (100m), academic year 2018–2019"
+      }
+    ]
+  },
+  {
+    category: "Achievement",
+    title: "Blood Donor — Certificate of Appreciation",
+    details: "Voluntary Blood Donation",
+    issuer: "Tamil Nadu State Aids Control Society & Tamil Nadu State Blood Transfusion Council",
+    images: [
+      {
+        src: "assets/certificates/blood-donor-2024.jpg",
+        label: "2024",
+        alt: "Original 2024 certificate of appreciation for voluntary blood donation"
+      },
+      {
+        src: "assets/certificates/blood-donor-2023.jpg",
+        label: "2023",
+        alt: "Original 2023 certificate of appreciation for voluntary blood donation"
+      }
+    ]
+  },
+  {
+    category: "Achievement",
+    title: "District Level Carrom Tournament — 6th Place",
+    details: "Academic Year: 2015–2016",
+    issuer: "Ramanathapuram District Carrom Association",
+    images: [
+      {
+        src: "assets/certificates/district-carrom-sixth-place-2015-2016.jpg",
+        alt: "Original District Level Carrom Tournament certificate, 2015–2016"
+      }
+    ]
+  },
+  {
+    category: "Skill Certificate",
+    title: "Introduction to MATLAB",
+    details: "Value Added Course · Academic Year: 2023–2024",
+    issuer: "Einstein College of Engineering",
+    images: [
+      {
+        src: "assets/certificates/intro-to-matlab.jpg",
+        alt: "Original Einstein College of Engineering Value Added Course certificate for Introduction to MATLAB, 2023–2024"
+      }
+    ]
+  },
+  {
+    category: "Skill Certificate",
+    title: "Advanced Python Programming",
+    details: "Value Added Course · Academic Year: 2022–2023",
+    issuer: "Einstein College of Engineering",
+    images: [
+      {
+        src: "assets/certificates/advanced-python-programming.jpg",
+        alt: "Original Einstein College of Engineering Value Added Course certificate for Advanced Python Programming, 2022–2023"
+      }
+    ]
+  },
+  {
+    category: "Skill Certificate",
+    title: "Microsoft Office",
+    details: "Value Added Course · Academic Year: 2022–2023",
+    issuer: "Einstein College of Engineering",
+    images: [
+      {
+        src: "assets/certificates/microsoft-office.jpg",
+        alt: "Original Einstein College of Engineering Value Added Course certificate for Microsoft Office, 2022–2023"
+      }
+    ]
+  },
+  {
+    category: "Training Certificate",
+    title: "English Speaking Training Program",
+    details: "Course Completion · 2024",
+    issuer: "Dreamdaa Private Limited",
+    images: [
+      {
+        src: "assets/certificates/english-speaking-training.jpg",
+        alt: "Original Dreamdaa Private Limited English Speaking Training Program completion certificate, 2024"
+      }
+    ]
+  },
+  {
+    category: "School Achievement",
+    title: "Carrom Doubles — Winner",
+    details: "Academic Year: 2017–2018",
+    issuer: "Raja Matric HR Sec School",
+    images: [
+      {
+        src: "assets/certificates/carrom-doubles-winner-2017-2018.jpg",
+        alt: "Original school certificate for Carrom Doubles winner, academic year 2017–2018"
+      }
+    ]
+  },
+  {
+    category: "School Achievement",
+    title: "Kabbadi — Winner",
+    details: "Academic Year: 2019–2020",
+    issuer: "Raja Matric HR Sec School",
+    images: [
+      {
+        src: "assets/certificates/kabaddi-winner-2019-2020.jpg",
+        alt: "Original Raja Matric HR Sec School certificate for Kabbadi competition winner, academic year 2019–2020"
+      }
+    ]
+  }
+];
 
 learningEntries.forEach((entry) => {
   const statusLabel = learningStatuses[entry.status];
@@ -108,26 +253,42 @@ learningEntries.forEach((entry) => {
 });
 
 function renderCertificateGallery(certificates) {
-  const section = document.querySelector("#certificates");
+  const section = document.querySelector("#achievements");
   const gallery = document.querySelector("#certificate-gallery");
   const template = document.querySelector("#certificate-card-template");
   gallery.replaceChildren();
 
   certificates.forEach((certificate) => {
     const card = template.content.firstElementChild.cloneNode(true);
+    card.dataset.reveal = "";
     const image = card.querySelector(".certificate-image");
-    if (certificate.image) {
-      image.src = certificate.image;
-      image.alt = certificate.imageAlt || certificate.title;
-      image.hidden = false;
+    const certificateImages = certificate.images || [];
+    const previewImage = certificateImages[0];
+    if (previewImage) {
+      image.src = previewImage.src;
+      image.alt = previewImage.alt;
     } else {
-      image.remove();
+      card.querySelector(".certificate-preview").hidden = true;
     }
+    card.querySelector("[data-certificate-category]").textContent = certificate.category;
     card.querySelector("[data-certificate-title]").textContent = certificate.title;
     card.querySelector("[data-certificate-issuer]").textContent = certificate.issuer;
-    const date = card.querySelector("[data-certificate-date]");
-    date.textContent = certificate.date || "";
-    date.hidden = !certificate.date;
+    card.querySelector("[data-certificate-details]").textContent = certificate.details;
+    const actions = card.querySelector("[data-certificate-actions]");
+    certificateImages.forEach((certificateImage) => {
+      const button = document.createElement("button");
+      button.className = "button button-secondary certificate-view-button";
+      button.type = "button";
+      button.textContent = certificateImage.label
+        ? `View Certificate (${certificateImage.label})`
+        : "View Certificate";
+      button.dataset.certificateSrc = certificateImage.src;
+      button.dataset.certificateAlt = certificateImage.alt;
+      button.dataset.certificateTitle = certificateImage.label
+        ? `${certificate.title} (${certificateImage.label})`
+        : certificate.title;
+      actions.append(button);
+    });
     gallery.append(card);
   });
 
@@ -152,7 +313,7 @@ function renderWorkExperience(entries) {
   section.hidden = entries.length === 0;
 }
 
-renderCertificateGallery([]);
+renderCertificateGallery(certificateEntries);
 renderWorkExperience([]);
 
 function closeMobileNavigation() {
@@ -360,6 +521,29 @@ projectDialog.addEventListener("click", (event) => {
 
 projectDialog.addEventListener("close", () => {
   if (lastProjectTrigger?.isConnected) lastProjectTrigger.focus();
+});
+
+certificateGallery.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-certificate-src]");
+  if (!button) return;
+
+  lastCertificateTrigger = button;
+  certificateViewerTitle.textContent = button.dataset.certificateTitle;
+  certificateViewerImage.src = button.dataset.certificateSrc;
+  certificateViewerImage.alt = button.dataset.certificateAlt;
+  if (!certificateViewer.open) certificateViewer.showModal();
+});
+
+document.querySelector("#certificate-viewer-close").addEventListener("click", () => {
+  certificateViewer.close();
+});
+
+certificateViewer.addEventListener("click", (event) => {
+  if (event.target === certificateViewer) certificateViewer.close();
+});
+
+certificateViewer.addEventListener("close", () => {
+  if (lastCertificateTrigger?.isConnected) lastCertificateTrigger.focus();
 });
 
 function appendTerminalLine(text, className = "terminal-result") {
