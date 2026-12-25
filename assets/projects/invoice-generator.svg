@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Invoice and Bill Generator preview</title>
+  <desc id="desc">An invoice dashboard with business details, itemized charges, tax summary, and Indian Rupee total.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111a33"/><stop offset="1" stop-color="#080d19"/></linearGradient>
+    <linearGradient id="total" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#45bfff"/><stop offset="1" stop-color="#947bff"/></linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="28" fill="url(#bg)"/>
+  <rect x="34" y="30" width="892" height="480" rx="22" fill="#10182b" stroke="#263750" stroke-width="2"/>
+  <circle cx="61" cy="57" r="6" fill="#ff7085"/><circle cx="82" cy="57" r="6" fill="#ffd36b"/><circle cx="103" cy="57" r="6" fill="#59ddb0"/>
+  <text x="58" y="112" fill="#eff6ff" font-family="Arial,sans-serif" font-size="29" font-weight="700">Invoice Desk</text>
+  <text x="58" y="138" fill="#92a4c3" font-family="Arial,sans-serif" font-size="14">CREATE · TRACK · PRINT</text>
+  <rect x="58" y="160" width="514" height="316" rx="17" fill="#f8f9fc"/>
+  <text x="88" y="202" fill="#222c41" font-family="Arial,sans-serif" font-size="23" font-weight="700">INVOICE</text>
+  <text x="88" y="225" fill="#65738b" font-family="Arial,sans-serif" font-size="12">COMPANY NAME</text>
+  <text x="88" y="258" fill="#65738b" font-family="Arial,sans-serif" font-size="12">BILL TO</text>
+  <text x="88" y="286" fill="#26344c" font-family="Arial,sans-serif" font-size="14" font-weight="700">Customer details</text>
+  <rect x="88" y="307" width="454" height="32" rx="7" fill="#edf1f7"/>
+  <text x="102" y="328" fill="#52627a" font-family="Arial,sans-serif" font-size="12">ITEM</text><text x="361" y="328" fill="#52627a" font-family="Arial,sans-serif" font-size="12">QTY</text><text x="468" y="328" fill="#52627a" font-family="Arial,sans-serif" font-size="12">PRICE</text>
+  <rect x="88" y="349" width="454" height="1" fill="#e3e8ef"/><rect x="88" y="380" width="454" height="1" fill="#e3e8ef"/><rect x="88" y="411" width="454" height="1" fill="#e3e8ef"/>
+  <text x="88" y="371" fill="#394861" font-family="Arial,sans-serif" font-size="12">Product or service</text>
+  <text x="361" y="371" fill="#394861" font-family="Arial,sans-serif" font-size="12">1</text>
+  <text x="468" y="371" fill="#394861" font-family="Arial,sans-serif" font-size="12">₹ —</text>
+  <text x="383" y="442" fill="#6d7a8f" font-family="Arial,sans-serif" font-size="12">GST · DISCOUNT · TOTAL</text>
+  <rect x="596" y="160" width="304" height="316" rx="17" fill="#151f35" stroke="#30415f"/>
+  <text x="622" y="201" fill="#f2f6ff" font-family="Arial,sans-serif" font-size="18" font-weight="700">Invoice summary</text>
+  <text x="622" y="238" fill="#8e9eb8" font-family="Arial,sans-serif" font-size="12">SUBTOTAL</text><text x="868" y="238" text-anchor="end" fill="#dce7f7" font-family="Arial,sans-serif" font-size="14">₹ —</text>
+  <text x="622" y="271" fill="#8e9eb8" font-family="Arial,sans-serif" font-size="12">DISCOUNT</text><text x="868" y="271" text-anchor="end" fill="#dce7f7" font-family="Arial,sans-serif" font-size="14">₹ —</text>
+  <text x="622" y="304" fill="#8e9eb8" font-family="Arial,sans-serif" font-size="12">GST</text><text x="868" y="304" text-anchor="end" fill="#dce7f7" font-family="Arial,sans-serif" font-size="14">₹ —</text>
+  <path d="M622 325h246" stroke="#31415e"/>
+  <text x="622" y="363" fill="#aab9d0" font-family="Arial,sans-serif" font-size="13">GRAND TOTAL</text>
+  <text x="622" y="408" fill="url(#total)" font-family="Arial,sans-serif" font-size="36" font-weight="700">₹ 0.00</text>
+  <rect x="622" y="431" width="125" height="31" rx="9" fill="#243d64"/>
+  <text x="644" y="451" fill="#d8eaff" font-family="Arial,sans-serif" font-size="12" font-weight="700">SAVE INVOICE</text>
+</svg>

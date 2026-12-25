@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Online Resume Builder preview</title>
+  <desc id="desc">A resume editor beside a polished live resume preview with template controls.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111a33"/><stop offset="1" stop-color="#080d19"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#50c5ff"/><stop offset=".55" stop-color="#9b79ff"/><stop offset="1" stop-color="#47ddce"/></linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="28" fill="url(#bg)"/>
+  <rect x="34" y="30" width="892" height="480" rx="22" fill="#10182b" stroke="#263750" stroke-width="2"/>
+  <circle cx="61" cy="57" r="6" fill="#ff7085"/><circle cx="82" cy="57" r="6" fill="#ffd36b"/><circle cx="103" cy="57" r="6" fill="#59ddb0"/>
+  <text x="58" y="112" fill="#eff6ff" font-family="Arial,sans-serif" font-size="29" font-weight="700">Resume Studio</text>
+  <text x="58" y="138" fill="#92a4c3" font-family="Arial,sans-serif" font-size="14">BUILD · PREVIEW · PRINT</text>
+  <rect x="58" y="160" width="367" height="316" rx="17" fill="#151f35" stroke="#30415f"/>
+  <text x="82" y="198" fill="#f1f6ff" font-family="Arial,sans-serif" font-size="18" font-weight="700">Your details</text>
+  <text x="82" y="231" fill="#9aaac4" font-family="Arial,sans-serif" font-size="12">FULL NAME</text>
+  <rect x="82" y="240" width="318" height="34" rx="8" fill="#0b1222" stroke="#31405c"/>
+  <text x="82" y="301" fill="#9aaac4" font-family="Arial,sans-serif" font-size="12">PROFESSIONAL SUMMARY</text>
+  <rect x="82" y="310" width="318" height="66" rx="8" fill="#0b1222" stroke="#31405c"/>
+  <rect x="82" y="399" width="95" height="34" rx="9" fill="#182b4a" stroke="#39577c"/>
+  <rect x="187" y="399" width="95" height="34" rx="9" fill="#18233d" stroke="#394462"/>
+  <rect x="292" y="399" width="108" height="34" rx="9" fill="#18233d" stroke="#394462"/>
+  <text x="96" y="421" fill="#87d7ff" font-family="Arial,sans-serif" font-size="12" font-weight="700">MODERN</text>
+  <text x="206" y="421" fill="#a8b5cc" font-family="Arial,sans-serif" font-size="12">CLASSIC</text>
+  <text x="306" y="421" fill="#a8b5cc" font-family="Arial,sans-serif" font-size="12">CREATIVE</text>
+  <rect x="447" y="160" width="453" height="316" rx="17" fill="#f8f9fc"/>
+  <rect x="447" y="160" width="453" height="96" rx="17" fill="#172b4d"/>
+  <rect x="447" y="236" width="453" height="20" fill="#172b4d"/>
+  <circle cx="496" cy="207" r="27" fill="#314b74"/>
+  <circle cx="496" cy="199" r="9" fill="#adddff"/><path d="M479 224c3-13 31-13 34 0" fill="#adddff"/>
+  <text x="538" y="204" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">Your Name</text>
+  <text x="538" y="228" fill="#b9c9df" font-family="Arial,sans-serif" font-size="12">Professional title · Contact details</text>
+  <text x="475" y="291" fill="#3972aa" font-family="Arial,sans-serif" font-size="12" font-weight="700">PROFILE</text>
+  <rect x="475" y="303" width="390" height="5" rx="2.5" fill="#d9e0e9"/><rect x="475" y="315" width="352" height="5" rx="2.5" fill="#e3e8ef"/>
+  <text x="475" y="351" fill="#3972aa" font-family="Arial,sans-serif" font-size="12" font-weight="700">EDUCATION</text>
+  <rect x="475" y="363" width="238" height="6" rx="3" fill="#b8c8dd"/><rect x="475" y="377" width="178" height="5" rx="2.5" fill="#e3e8ef"/>
+  <text x="475" y="416" fill="#3972aa" font-family="Arial,sans-serif" font-size="12" font-weight="700">SKILLS</text>
+  <rect x="475" y="427" width="74" height="22" rx="11" fill="#e8eff9"/><rect x="558" y="427" width="74" height="22" rx="11" fill="#e8eff9"/><rect x="641" y="427" width="74" height="22" rx="11" fill="#e8eff9"/>
+  <rect x="58" y="487" width="842" height="4" rx="2" fill="url(#accent)"/>
+</svg>

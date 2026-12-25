@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Live city weather and a five-day forecast powered by Open-Meteo.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Live Weather App</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html#projects"><span class="brand-icon" aria-hidden="true">☼</span>Weather Studio</a>
+    <a class="back-link" href="../index.html#projects">← Portfolio</a>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Forecast, made clear</p>
+      <h1>Weather for <span>wherever you are.</span></h1>
+      <p>Live conditions and a five-day outlook, using Open-Meteo weather data.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Find a location">
+      <form id="city-form" class="search-form">
+        <label class="sr-only" for="city-input">Search for a city</label>
+        <span class="search-symbol" aria-hidden="true">⌕</span>
+        <input id="city-input" name="city" type="search" placeholder="Search a city, e.g. Chennai" autocomplete="off" required>
+        <button class="button" type="submit">Search</button>
+      </form>
+      <span class="or-label">or</span>
+      <button class="button button-location" id="location-button" type="button"><span aria-hidden="true">◎</span> Use my location</button>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite">Search for a city or use your current location to get started.</p>
+    <div class="loader" id="loader" role="status" aria-label="Loading weather" hidden><span></span><span></span><span></span></div>
+    <section class="weather-results" id="weather-results" aria-live="polite" hidden>
+      <article class="current-card">
+        <div class="current-copy">
+          <p class="eyebrow">Current weather</p>
+          <h2 id="place-name"></h2>
+          <p class="place-detail" id="place-detail"></p>
+          <p class="condition" id="condition"></p>
+        </div>
+        <div class="temperature-block">
+          <div class="weather-icon" id="current-icon" aria-hidden="true"></div>
+          <p class="temperature"><span id="temperature"></span><span class="degree">°</span></p>
+          <p class="feels-like">Feels like <span id="feels-like"></span>°</p>
+        </div>
+        <div class="metrics">
+          <div><span class="metric-icon" aria-hidden="true">◌</span><span class="metric-label">Humidity</span><strong><span id="humidity"></span>%</strong></div>
+          <div><span class="metric-icon" aria-hidden="true">↝</span><span class="metric-label">Wind speed</span><strong><span id="wind-speed"></span> <small>km/h</small></strong></div>
+        </div>
+      </article>
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <div class="section-heading"><div><p class="eyebrow">Plan ahead</p><h2 id="forecast-heading">5-day forecast</h2></div><span class="timezone" id="timezone"></span></div>
+        <div class="forecast-grid" id="forecast-grid"></div>
+      </section>
+      <p class="attribution">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+    </section>
+  </main>
+  <footer><p>Location is used only for this weather lookup. No account or API key required.</p></footer>
+</body>
+</html>
