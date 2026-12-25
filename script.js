@@ -54,6 +54,39 @@ const projects = {
     links: [
       { label: "Open Personal Expense Tracker", href: "expense-tracker/index.html" }
     ]
+  },
+  weather: {
+    title: "Live Weather App",
+    description: "Search cities or use your current location to view current weather and a five-day forecast using Open-Meteo.",
+    objective: "",
+    workflow: [],
+    technologies: ["HTML", "CSS", "JavaScript", "Open-Meteo API"],
+    links: [
+      { label: "Open Live Weather App", href: "./weather-app/index.html" },
+      { label: "View source on GitHub", href: "https://github.com/mathanrahul/portfolio/tree/main/weather-app" }
+    ]
+  },
+  resume: {
+    title: "Online Resume Builder",
+    description: "Create a resume with editable sections, a live preview, three templates, browser-local saving, and print-to-PDF.",
+    objective: "",
+    workflow: [],
+    technologies: ["HTML", "CSS", "JavaScript", "localStorage"],
+    links: [
+      { label: "Open Online Resume Builder", href: "./resume-builder/index.html" },
+      { label: "View source on GitHub", href: "https://github.com/mathanrahul/portfolio/tree/main/resume-builder" }
+    ]
+  },
+  invoice: {
+    title: "Invoice & Bill Generator",
+    description: "Create, print, and manage INR invoices with company and customer details, itemized charges, GST, discounts, and searchable local history.",
+    objective: "",
+    workflow: [],
+    technologies: ["HTML", "CSS", "JavaScript", "localStorage"],
+    links: [
+      { label: "Open Invoice & Bill Generator", href: "./invoice-generator/index.html" },
+      { label: "View source on GitHub", href: "https://github.com/mathanrahul/portfolio/tree/main/invoice-generator" }
+    ]
   }
 };
 

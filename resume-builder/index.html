@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a resume with a live preview, professional templates, local saving, and print-to-PDF.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Online Resume Builder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html#projects"><span class="brand-mark">R</span>Resume Studio</a>
+    <a class="back-link" href="../index.html#projects">← Portfolio</a>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">Your next chapter starts here</p>
+      <h1>Build a resume that <span>feels like you.</span></h1>
+      <p>Fill in your details and see your resume take shape. Your information stays in this browser.</p>
+    </section>
+    <div class="workspace">
+      <form class="editor panel" id="resume-form">
+        <div class="panel-heading"><div><p class="eyebrow">Resume editor</p><h2>Your information</h2></div><span class="local-badge">Saved on this device</span></div>
+        <fieldset>
+          <legend>Personal details</legend>
+          <div class="field-grid">
+            <label class="wide">Full name<input data-profile-key="name" autocomplete="name" maxlength="100" placeholder="Your name"></label>
+            <label>Professional title<input data-profile-key="title" maxlength="100" placeholder="e.g. Software Developer"></label>
+            <label>Email<input data-profile-key="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com"></label>
+            <label>Phone<input data-profile-key="phone" type="tel" autocomplete="tel" maxlength="60" placeholder="+91 ..."></label>
+            <label>Location<input data-profile-key="location" autocomplete="address-level2" maxlength="100" placeholder="City, Country"></label>
+            <label class="wide">Professional summary<textarea data-profile-key="summary" rows="4" maxlength="1200" placeholder="A short introduction about your experience and goals"></textarea></label>
+            <label class="wide upload-field">Profile photo<input id="photo-input" type="file" accept="image/*"><span class="field-hint">Optional. Image is resized and stored only in your browser.</span></label>
+          </div>
+        </fieldset>
+        <fieldset><div class="legend-row"><legend>Education</legend><button class="small-button" type="button" data-add-row="education">+ Add education</button></div><div class="entry-list" id="education-list"></div></fieldset>
+        <fieldset><div class="legend-row"><legend>Experience</legend><button class="small-button" type="button" data-add-row="experience">+ Add experience</button></div><div class="entry-list" id="experience-list"></div></fieldset>
+        <fieldset>
+          <legend>Skills</legend>
+          <label>Skills, separated by commas<textarea data-profile-key="skills" rows="3" maxlength="1200" placeholder="Communication, JavaScript, Project planning"></textarea></label>
+        </fieldset>
+        <fieldset><div class="legend-row"><legend>Projects</legend><button class="small-button" type="button" data-add-row="projects">+ Add project</button></div><div class="entry-list" id="projects-list"></div></fieldset>
+        <fieldset><div class="legend-row"><legend>Certifications</legend><button class="small-button" type="button" data-add-row="certifications">+ Add certification</button></div><div class="entry-list" id="certifications-list"></div></fieldset>
+        <label class="template-select">Resume template
+          <select id="template-select"><option value="modern">Modern</option><option value="classic">Classic</option><option value="creative">Creative</option></select>
+        </label>
+        <p class="status" id="save-status" role="status" aria-live="polite">Changes save automatically in this browser.</p>
+        <div class="editor-actions"><button class="button" type="button" id="print-button">Download PDF</button><button class="button button-secondary" type="button" id="clear-button">Clear saved resume</button></div>
+        <p class="field-hint">For PDF, choose “Save as PDF” in your browser’s print window.</p>
+      </form>
+
+      <section class="preview-column" aria-label="Live resume preview">
+        <div class="preview-heading"><div><p class="eyebrow">Live preview</p><h2>Your resume</h2></div><button class="small-button" type="button" id="print-preview-button">Print</button></div>
+        <article class="resume-sheet template-modern" id="resume-preview">
+          <header class="resume-header">
+            <img class="resume-photo" id="preview-photo" alt="Profile photo" hidden>
+            <div class="resume-identity"><h1 id="preview-name">Your Name</h1><p id="preview-title" hidden></p><div class="resume-contact" id="preview-contact"></div></div>
+          </header>
+          <p class="resume-summary" id="preview-summary" hidden></p>
+          <section class="resume-section" id="preview-education-section" hidden><h2>Education</h2><div id="preview-education"></div></section>
+          <section class="resume-section" id="preview-experience-section" hidden><h2>Experience</h2><div id="preview-experience"></div></section>
+          <section class="resume-section" id="preview-projects-section" hidden><h2>Projects</h2><div id="preview-projects"></div></section>
+          <section class="resume-section" id="preview-certifications-section" hidden><h2>Certifications</h2><div id="preview-certifications"></div></section>
+          <section class="resume-section" id="preview-skills-section" hidden><h2>Skills</h2><ul class="preview-skills" id="preview-skills"></ul></section>
+          <p class="preview-empty" id="preview-empty">Add your details in the editor to build your resume.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer><p>Your resume data stays on this device and is not sent to a server.</p></footer>
+
+  <template id="education-row-template">
+    <div class="entry-row">
+      <div class="field-grid">
+        <label>Degree or qualification<input data-entry-field="title" maxlength="120" placeholder="Degree or qualification"></label>
+        <label>School or institution<input data-entry-field="organization" maxlength="140" placeholder="Institution"></label>
+        <label>Dates<input data-entry-field="dates" maxlength="80" placeholder="Year or date range"></label>
+        <label>Details<input data-entry-field="details" maxlength="180" placeholder="Optional grade or detail"></label>
+      </div>
+      <button class="remove-row" type="button" aria-label="Remove education">Remove</button>
+    </div>
+  </template>
+  <template id="experience-row-template">
+    <div class="entry-row">
+      <div class="field-grid">
+        <label>Role<input data-entry-field="title" maxlength="120" placeholder="Role or position"></label>
+        <label>Company<input data-entry-field="organization" maxlength="140" placeholder="Company or organization"></label>
+        <label>Dates<input data-entry-field="dates" maxlength="80" placeholder="Year or date range"></label>
+        <label class="wide">Description<textarea data-entry-field="details" rows="2" maxlength="600" placeholder="Your responsibilities or outcomes"></textarea></label>
+      </div>
+      <button class="remove-row" type="button" aria-label="Remove experience">Remove</button>
+    </div>
+  </template>
+  <template id="projects-row-template">
+    <div class="entry-row">
+      <div class="field-grid">
+        <label>Project name<input data-entry-field="title" maxlength="120" placeholder="Project name"></label>
+        <label>Link or context<input data-entry-field="organization" maxlength="180" placeholder="Optional link or context"></label>
+        <label class="wide">Description<textarea data-entry-field="details" rows="2" maxlength="600" placeholder="What the project does"></textarea></label>
+      </div>
+      <button class="remove-row" type="button" aria-label="Remove project">Remove</button>
+    </div>
+  </template>
+  <template id="certifications-row-template">
+    <div class="entry-row">
+      <div class="field-grid">
+        <label>Certification<input data-entry-field="title" maxlength="140" placeholder="Certification name"></label>
+        <label>Issuer<input data-entry-field="organization" maxlength="140" placeholder="Issuing organization"></label>
+        <label>Issue date<input data-entry-field="dates" maxlength="80" placeholder="Date"></label>
+        <label>Details<input data-entry-field="details" maxlength="180" placeholder="Optional details"></label>
+      </div>
+      <button class="remove-row" type="button" aria-label="Remove certification">Remove</button>
+    </div>
+  </template>
+</body>
+</html>

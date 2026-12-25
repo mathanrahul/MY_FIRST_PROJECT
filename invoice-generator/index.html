@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create, calculate, print, and save INR invoices with GST and discounts.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Invoice &amp; Bill Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html#projects"><span class="brand-mark">₹</span>Invoice Desk</a>
+    <div class="top-actions"><a class="back-link" href="../index.html#projects">← Portfolio</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">☼</button></div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div><p class="eyebrow">Simple billing, clear totals</p><h1>Invoice &amp; Bill Generator</h1><p>Create invoices with itemized products, GST, and discounts. Saved invoices stay in your browser.</p></div>
+      <button class="button button-secondary" id="new-invoice" type="button">+ New invoice</button>
+    </section>
+    <div class="layout">
+      <form class="editor panel" id="invoice-form">
+        <div class="panel-heading"><div><p class="eyebrow">Invoice editor</p><h2>Invoice details</h2></div><span class="local-badge">Private · on this device</span></div>
+        <fieldset>
+          <legend>Your business</legend>
+          <div class="field-grid">
+            <label>Company name<input id="company-name" maxlength="120" placeholder="Business or company name" required></label>
+            <label>Phone or email<input id="company-contact" maxlength="160" placeholder="Contact details"></label>
+            <label class="wide">Business address<textarea id="company-address" rows="2" maxlength="400" placeholder="Street, city, postal code"></textarea></label>
+            <label class="wide">Company logo<input id="logo-input" type="file" accept="image/*"><span class="field-hint">Optional image. Stored locally in this browser.</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Customer</legend>
+          <div class="field-grid">
+            <label>Customer name<input id="customer-name" maxlength="120" placeholder="Customer or business name" required></label>
+            <label>Customer email<input id="customer-email" type="email" maxlength="160" placeholder="name@example.com"></label>
+            <label class="wide">Customer address<textarea id="customer-address" rows="2" maxlength="400" placeholder="Billing address"></textarea></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Invoice information</legend>
+          <div class="field-grid">
+            <label>Invoice number<input id="invoice-number" maxlength="60" required></label>
+            <label>Invoice date<input id="invoice-date" type="date" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <div class="legend-row"><legend>Products and services</legend><button class="small-button" id="add-item" type="button">+ Add item</button></div>
+          <div class="item-list" id="item-list"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Tax and discount</legend>
+          <div class="field-grid">
+            <label>GST (%)<input id="gst-rate" type="number" min="0" max="100" step="0.01" value="18"></label>
+            <label>Discount (%)<input id="discount-rate" type="number" min="0" max="100" step="0.01" value="0"></label>
+          </div>
+        </fieldset>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <div class="editor-actions">
+          <button class="button" id="save-invoice" type="button">Save invoice</button>
+          <button class="button button-secondary" id="download-pdf" type="button">Download PDF</button>
+          <button class="button button-secondary" id="print-invoice" type="button">Print invoice</button>
+        </div>
+        <p class="field-hint">For PDF, choose “Save as PDF” in your browser’s print window.</p>
+      </form>
+
+      <div class="right-column">
+        <section class="preview-wrap" aria-label="Invoice preview">
+          <div class="preview-heading"><div><p class="eyebrow">Live preview</p><h2>Invoice preview</h2></div></div>
+          <article class="invoice-paper" id="invoice-preview">
+            <header class="invoice-header">
+              <div class="business-brand"><img id="preview-logo" alt="Company logo" hidden><div><h2 id="preview-company">Your company</h2><p id="preview-company-contact"></p><p id="preview-company-address"></p></div></div>
+              <div class="invoice-title"><p>INVOICE</p><strong id="preview-number"></strong><span id="preview-date"></span></div>
+            </header>
+            <div class="bill-to"><p class="paper-label">BILL TO</p><strong id="preview-customer">Customer name</strong><p id="preview-customer-email"></p><p id="preview-customer-address"></p></div>
+            <div class="paper-table">
+              <div class="table-row table-head"><span>Description</span><span>Qty</span><span>Price</span><span>Amount</span></div>
+              <div id="preview-items"></div>
+            </div>
+            <div class="totals">
+              <div><span>Subtotal</span><strong id="preview-subtotal"></strong></div>
+              <div><span>Discount (<b id="preview-discount-rate"></b>%)</span><strong id="preview-discount"></strong></div>
+              <div><span>GST (<b id="preview-gst-rate"></b>%)</span><strong id="preview-gst"></strong></div>
+              <div class="grand-total"><span>Grand total</span><strong id="preview-total"></strong></div>
+            </div>
+            <p class="paper-note">Thank you for your business.</p>
+          </article>
+        </section>
+        <section class="history panel">
+          <div class="panel-heading"><div><p class="eyebrow">Saved locally</p><h2>Invoice history</h2></div><span class="history-count" id="history-count">0</span></div>
+          <label class="sr-only" for="history-search">Search invoice history</label>
+          <input class="history-search" id="history-search" type="search" placeholder="Search customer or invoice number">
+          <div class="history-list" id="history-list"></div>
+          <p class="empty-state" id="empty-history">Saved invoices will appear here.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>Amounts are calculated and displayed in Indian Rupees (INR).</footer>
+  <template id="item-template">
+    <div class="item-row">
+      <label class="item-name">Product or service<input data-item-field="name" maxlength="140" placeholder="Item description" required></label>
+      <label>Qty<input data-item-field="quantity" type="number" min="0.01" step="0.01" value="1" required></label>
+      <label>Price (₹)<input data-item-field="price" type="number" min="0" step="0.01" placeholder="0.00" required></label>
+      <button class="remove-item" type="button" aria-label="Remove item">×</button>
+    </div>
+  </template>
+</body>
+</html>

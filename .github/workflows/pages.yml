@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir public
           cp index.html styles.css script.js public/
-          cp -R assets expense-tracker public/
+          cp -R assets expense-tracker weather-app resume-builder invoice-generator public/
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
