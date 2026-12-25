@@ -26,6 +26,16 @@ const certificateViewerImage = document.querySelector("#certificate-viewer-image
 const terminalForm = document.querySelector("#terminal-form");
 const terminalInput = document.querySelector("#terminal-input");
 const terminalOutput = document.querySelector("#terminal-output");
+const pageLoader = document.querySelector("#page-loader");
+const scrollProgress = document.querySelector("#scroll-progress");
+const chatbotLauncher = document.querySelector("#chat-launcher");
+const chatbotPanel = document.querySelector("#chat-panel");
+const chatbotClose = document.querySelector("#chat-close");
+const chatbotForm = document.querySelector("#chat-form");
+const chatbotInput = document.querySelector("#chat-input");
+const chatbotMessages = document.querySelector("#chat-messages");
+const contactForm = document.querySelector("#contact-form");
+const contactFormStatus = document.querySelector("#contact-form-status");
 const emailAddress = "mathanrahul0@gmail.com";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let lastProjectTrigger = null;
@@ -90,8 +100,38 @@ const projects = {
   }
 };
 
+const projectFilterButtons = [...document.querySelectorAll("[data-project-filter]")];
+const projectCards = [...document.querySelectorAll("[data-project-card]")];
+const toolProjectGrid = document.querySelector(".tool-project-grid");
+
+projectFilterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const category = button.dataset.projectFilter;
+    projectFilterButtons.forEach((filterButton) => {
+      const selected = filterButton === button;
+      filterButton.classList.toggle("active", selected);
+      filterButton.setAttribute("aria-pressed", String(selected));
+    });
+
+    projectCards.forEach((card) => {
+      card.hidden = category !== "all" && card.dataset.projectCategory !== category;
+    });
+    toolProjectGrid.hidden = !projectCards.some((card) =>
+      card.closest(".tool-project-grid") && !card.hidden
+    );
+  });
+});
+
 document.documentElement.classList.add("js");
 year.textContent = new Date().getFullYear();
+
+pageLoader.hidden = false;
+function hidePageLoader() {
+  pageLoader.classList.add("is-leaving");
+  window.setTimeout(() => { pageLoader.hidden = true; }, 360);
+}
+window.addEventListener("load", () => window.setTimeout(hidePageLoader, 180), { once: true });
+window.setTimeout(hidePageLoader, 3000);
 
 document.querySelector("#stat-project-count").textContent = String(document.querySelectorAll("[data-project-card]").length);
 document.querySelector("#stat-skill-count").textContent = String(document.querySelectorAll(".skill-card").length);
@@ -99,6 +139,55 @@ const cgpaDetails = [...document.querySelectorAll("#education .education-details
   .find((detail) => /cgpa:/i.test(detail.textContent));
 const cgpaMatch = cgpaDetails?.textContent.match(/CGPA:\s*([0-9]+(?:\.[0-9]+)?)/i);
 document.querySelector("#stat-cgpa").textContent = cgpaMatch ? cgpaMatch[1] : "—";
+
+async function loadGitHubStats() {
+  const username = "mathanrahul";
+  const repoCount = document.querySelector("#github-repo-count");
+  const followerCount = document.querySelector("#github-follower-count");
+  const starCount = document.querySelector("#github-star-count");
+  const status = document.querySelector("#github-stats-status");
+  const apiHeaders = { Accept: "application/vnd.github+json" };
+  const formatCount = (value) => new Intl.NumberFormat().format(value);
+
+  try {
+    const profileResponse = await fetch(`https://api.github.com/users/${username}`, { headers: apiHeaders });
+    if (!profileResponse.ok) throw new Error(`GitHub profile request failed (${profileResponse.status}).`);
+    const profile = await profileResponse.json();
+    if (!Number.isInteger(profile.public_repos) || !Number.isInteger(profile.followers)) {
+      throw new Error("GitHub returned incomplete profile statistics.");
+    }
+
+    let stars = 0;
+    let repositoriesRead = 0;
+    let page = 1;
+    while (repositoriesRead < profile.public_repos && page <= 10) {
+      const response = await fetch(`https://api.github.com/users/${username}/repos?per_page=100&page=${page}`, { headers: apiHeaders });
+      if (!response.ok) throw new Error(`GitHub repository request failed (${response.status}).`);
+      const repositories = await response.json();
+      if (!Array.isArray(repositories)) throw new Error("GitHub returned an invalid repository list.");
+      stars += repositories.reduce((total, repository) => total + (Number(repository.stargazers_count) || 0), 0);
+      repositoriesRead += repositories.length;
+      page += 1;
+      if (repositories.length === 0) break;
+    }
+
+    repoCount.textContent = formatCount(profile.public_repos);
+    followerCount.textContent = formatCount(profile.followers);
+    starCount.textContent = repositoriesRead === profile.public_repos ? formatCount(stars) : "Unavailable";
+    status.textContent = repositoriesRead === profile.public_repos
+      ? "Live public profile data from GitHub."
+      : "Profile counts are live; the complete repository star total is unavailable.";
+    status.classList.toggle("error", repositoriesRead !== profile.public_repos);
+  } catch {
+    repoCount.textContent = "Unavailable";
+    followerCount.textContent = "Unavailable";
+    starCount.textContent = "Unavailable";
+    status.textContent = "GitHub stats are temporarily unavailable. Use the profile link to view current details.";
+    status.classList.add("error");
+  }
+}
+
+loadGitHubStats();
 
 const learningStatuses = {
   completed: "Completed",
@@ -454,6 +543,21 @@ window.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
     openQuickSearch();
+    return;
+  }
+
+  const editing = event.target instanceof HTMLElement
+    && event.target.matches("input, textarea, select, [contenteditable='true']");
+  if (event.altKey && event.key === "ArrowUp" && !editing) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    return;
+  }
+
+  if (event.key === "Escape" && !chatbotPanel.hidden) {
+    chatbotPanel.hidden = true;
+    chatbotLauncher.setAttribute("aria-expanded", "false");
+    chatbotLauncher.focus();
   }
 });
 
@@ -641,6 +745,92 @@ terminalForm.addEventListener("submit", (event) => {
   appendTerminalLine(`Command not found: ${command}. Type "help" to see available commands.`);
 });
 
+function appendChatMessage(text, isUser = false) {
+  const message = document.createElement("div");
+  message.className = `chat-message${isUser ? " user-message" : ""}`;
+  message.textContent = text;
+  chatbotMessages.append(message);
+  chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function getPortfolioChatAnswer(question) {
+  const normalizedQuestion = question.toLowerCase();
+  const skillNames = [...document.querySelectorAll(".skill-name")].map((skill) => skill.textContent.trim());
+  const projectNames = [...document.querySelectorAll("[data-project-card] h3")].map((project) => project.textContent.trim());
+
+  if (/hello|hi\b|hey\b/.test(normalizedQuestion)) {
+    return "Hello! Ask me about the information published on this portfolio, such as skills, projects, education, or contact details.";
+  }
+  if (/skill|technology|technologies/.test(normalizedQuestion)) {
+    return `The skills listed on this portfolio are: ${skillNames.join(", ")}.`;
+  }
+  if (/project|work samples/.test(normalizedQuestion)) {
+    return `Featured projects: ${projectNames.join("; ")}.`;
+  }
+  if (/education|degree|college|school|cgpa/.test(normalizedQuestion)) {
+    return [...document.querySelectorAll("#education .education-item")]
+      .map((item) => item.textContent.replace(/\s+/g, " ").trim())
+      .join("\n");
+  }
+  if (/certificate|achievement|award/.test(normalizedQuestion)) {
+    const achievements = [...document.querySelectorAll("#certificate-gallery [data-certificate-title]")]
+      .map((item) => item.textContent.trim());
+    return achievements.length
+      ? `Published achievements and certificates: ${achievements.join("; ")}.`
+      : "No achievements or certificates are currently listed.";
+  }
+  if (/experience|employment|job/.test(normalizedQuestion)) {
+    const experienceItems = [...document.querySelectorAll("#experience-list .experience-card")];
+    return experienceItems.length
+      ? experienceItems.map((item) => item.textContent.replace(/\s+/g, " ").trim()).join("\n")
+      : "Work experience has not been provided for this portfolio.";
+  }
+  if (/contact|email|reach/.test(normalizedQuestion)) {
+    const profileLinks = [...document.querySelectorAll(".social-links a")]
+      .map((link) => `${link.textContent.trim()}: ${link.href}`)
+      .join("\n");
+    return `Email: ${emailAddress}${profileLinks ? `\n${profileLinks}` : ""}`;
+  }
+  if (/about|who is|who's|introduce/.test(normalizedQuestion)) {
+    return document.querySelector(".about-grid > p").textContent.trim();
+  }
+  if (/github|repository|repositories|stars|followers/.test(normalizedQuestion)) {
+    return `GitHub profile: ${document.querySelector(".github-stats-heading a").href}\nPublic repositories: ${document.querySelector("#github-repo-count").textContent}\nFollowers: ${document.querySelector("#github-follower-count").textContent}\nStars across public repositories: ${document.querySelector("#github-star-count").textContent}`;
+  }
+  return "I can answer questions only from the portfolio’s published details. Try asking about skills, projects, education, achievements, experience, GitHub, or contact.";
+}
+
+function submitChatQuestion(question) {
+  const trimmedQuestion = question.trim();
+  if (!trimmedQuestion) return;
+  appendChatMessage(trimmedQuestion, true);
+  appendChatMessage(getPortfolioChatAnswer(trimmedQuestion));
+}
+
+chatbotLauncher.addEventListener("click", () => {
+  const willOpen = chatbotPanel.hidden;
+  chatbotPanel.hidden = !willOpen;
+  chatbotLauncher.setAttribute("aria-expanded", String(willOpen));
+  if (willOpen) chatbotInput.focus();
+});
+
+chatbotClose.addEventListener("click", () => {
+  chatbotPanel.hidden = true;
+  chatbotLauncher.setAttribute("aria-expanded", "false");
+  chatbotLauncher.focus();
+});
+
+chatbotForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitChatQuestion(chatbotInput.value);
+  chatbotInput.value = "";
+  chatbotInput.focus();
+});
+
+document.querySelectorAll("[data-chat-prompt]").forEach((button) => {
+  button.addEventListener("click", () => submitChatQuestion(button.dataset.chatPrompt));
+});
+
 function copyWithFallback(text) {
   const temporaryInput = document.createElement("textarea");
   temporaryInput.value = text;
@@ -681,6 +871,18 @@ copyEmailButton.addEventListener("click", async () => {
   }
 });
 
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(contactForm);
+  const name = String(formData.get("name") || "").trim();
+  const senderEmail = String(formData.get("email") || "").trim();
+  const message = String(formData.get("message") || "").trim();
+  const subject = `Portfolio message from ${name}`;
+  const body = `Name: ${name}\nEmail: ${senderEmail}\n\n${message}`;
+  contactFormStatus.textContent = "Opening your email app with your message...";
+  window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+
 const navItems = [...navLinks.querySelectorAll('a[href^="#"]')].map((link) => ({
   link,
   section: document.querySelector(link.getAttribute("href"))
@@ -706,6 +908,8 @@ function updateNavigationAndBackToTop() {
     }
   });
 
+  const scrollableHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / scrollableHeight))})`;
   backToTopButton.hidden = window.scrollY < 420;
 }
 
